@@ -60,19 +60,19 @@ class FAFCalculator extends WP_Widget
 						  <h2>Acquisition Costs</h2>
 						  <div class="form-row">
 							<div class="form-group col-md-12">
-							  <label for="inputPurchasePrice">Purchase Price</label>
-							  <input type="text" class="form-control" id="widget_inputPurchasePrice" value="100000">
+							  <label for="inputPurchasePrice">Purchase Price (Incl. Taxes)</label>
+							  <input type="text" class="form-control" id="widget_inputPurchasePrice" value="500000">
 							</div>
 							<div class="form-group col-md-12">
 							  <label for="inputPurchaseClosingCosts">Closing Costs</label>
-							  <input type="number" class="form-control" id="widget_inputPurchaseClosingCosts" value="2500">
+							  <input type="number" class="form-control" id="widget_inputPurchaseClosingCosts" value="22500">
 							</div>
 						  </div>
-						  <h2>Disposition Costs</h2>
+						  <h2>Disposal Costs</h2>
 						  <div class="form-row">
 							<div class="form-group col-md-12">
-							  <label for="inputSaleClosingCosts">Sale Closing Costs</label>
-							  <input type="number" class="form-control" id="widget_inputSaleClosingCosts" value="2500">
+							  <label for="inputSaleClosingCosts">Sale Closing Costs (Incl. Taxes)</label>
+							  <input type="number" class="form-control" id="widget_inputSaleClosingCosts" value="23500">
 							</div>
 						  <div class="form-group col-md-12">
 							  <label for="inputCommission">Agent Commissions (%)</label>

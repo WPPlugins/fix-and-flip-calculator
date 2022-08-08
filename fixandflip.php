@@ -3,7 +3,7 @@
 /*
 Plugin Name: Fix and Flip Calculator
 Description: Shortcode and Widget for Fix and Flip Calculator
-Version: 1.0.2
+Version: 1.0.3
 Requires at least: 5.7
 Requires PHP: 7.3
 Author: HtAG Analytics

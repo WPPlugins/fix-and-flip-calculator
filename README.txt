@@ -3,8 +3,8 @@ Contributors: @oxwalor
 Donate link: https://www.htag.com.au/account
 Tags: real estate calculator, property investment calculator, renovate and sell calculator
 Requires at least: 5.0.1
-Tested up to: 5.7.2
-Stable tag: 1.0.2
+Tested up to: 6.0.1
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,7 +68,13 @@ Fixing and flipping is when an investor purchases a house or an apartment, remod
 == Demo ==
 
 
-For a preview of how plugin works on a live website see this <a href="https://www.htag.com.au/renovate-and-sell-calculator/" title="HtAG Analytics">Real Estate Calculator</a> web page.
+For a preview of how plugin works on a live website see this <a href="https://www.htag.com.au/renovate-and-sell-calculator/" title="HtAG Analytics">Real Estate Calculator</a> web page. 
+
+Also check out our other calculators:
+
+<a href="https://www.htag.com.au/stamp-duty-calculator/" title="Stamp Duty">Stamp Duty Calculator</a>
+<a href="https://www.htag.com.au/borrowing-power-calculator/" title="Borrowing Power">Borrowing Power Calculator</a>
+<a href="https://www.htag.com.au/loan-comparison-calculator/" title="Loan Comparison">Loan Comparison Calculator</a>
 
 
 == Changelog ==
@@ -85,6 +91,10 @@ For a preview of how plugin works on a live website see this <a href="https://ww
 
 * Updated Chart.js and Bootstrap libraries
 
+= 1.0.3 =
+
+* Updated CSS to be compatible with a typical wordpress website
+
  
 == Upgrade Notice ==
 
@@ -100,3 +110,7 @@ For a preview of how plugin works on a live website see this <a href="https://ww
 = 1.0.2 =
 
 * Updated Chart.js and Bootstrap libraries
+
+= 1.0.3 =
+
+* Updated CSS to be compatible with a typical wordpress website

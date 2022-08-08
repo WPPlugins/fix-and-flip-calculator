@@ -62,11 +62,11 @@ class FixAndFlipCalculator
                             <h2>Acquisition Costs</h2>
                             <div class="form-row">
                                 <div class="form-group col-md-12">
-                                    <label for="inputPurchasePrice">Purchase Price</label>
+                                    <label for="inputPurchasePrice">Purchase Price (Incl. Taxes)</label>
                                     <input type="text" class="form-control" id="inputPurchasePrice" value="575000">
                                 </div>
                                 <div class="form-group col-md-12">
-                                    <label for="inputPurchaseClosingCosts">Closing Costs (Incl. Taxes)</label>
+                                    <label for="inputPurchaseClosingCosts">Closing Costs</label>
                                     <input type="number" class="form-control" id="inputPurchaseClosingCosts" value="25000">
                                 </div>
                             </div>
