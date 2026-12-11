@@ -63,33 +63,33 @@ class FixAndFlipCalculator
                             <div class="form-row">
                                 <div class="form-group col-md-12">
                                     <label for="inputPurchasePrice">Purchase Price (Incl. Taxes)</label>
-                                    <input type="text" class="form-control" id="inputPurchasePrice" value="575000">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputPurchasePrice" value="575000">
                                 </div>
                                 <div class="form-group col-md-12">
                                     <label for="inputPurchaseClosingCosts">Closing Costs</label>
-                                    <input type="number" class="form-control" id="inputPurchaseClosingCosts" value="25000">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputPurchaseClosingCosts" value="25000">
                                 </div>
                             </div>
                             <h2>Disposal Costs</h2>
                             <div class="form-row">
                                 <div class="form-group col-md-12">
                                     <label for="inputSaleClosingCosts">Sale Closing Costs  (Incl. Taxes)</label>
-                                    <input type="number" class="form-control" id="inputSaleClosingCosts" value="35000">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputSaleClosingCosts" value="35000">
                                 </div>
                                 <div class="form-group col-md-12">
                                     <label for="inputCommission">Agent Commissions (%)</label>
-                                    <input type="text" class="form-control" id="inputCommission" value="7">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputCommission" value="7">
                                 </div>
                             </div>
                             <h2>Estimates</h2>
                             <div class="form-row">
                                 <div class="form-group col-md-12">
                                     <label for="inputARV">After Repair Value (ARV)</label>
-                                    <input type="number" class="form-control" id="inputARV" value="785000">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputARV" value="785000">
                                 </div>
                                 <div class="form-group col-md-12">
                                     <label for="inputDesiredProfit">Desired Profit</label>
-                                    <input type="number" class="form-control" id="inputDesiredProfit" value="25000">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputDesiredProfit" value="25000">
                                 </div>
                             </div>
                             <h2>Rehab Estimates</h2>
@@ -97,25 +97,24 @@ class FixAndFlipCalculator
                             <div class="form-group">
                                 <div class="form-group">
                                     <label for="inputRepair">Repair Costs</label>
-                                    <input type="number" class="form-control" id="inputRepair" value="27500">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputRepair" value="27500">
                                 </div>
             
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-md-12">
                                     <label for="inputHoldingCost">Monthly Holding Cost</label>
-                                    <input type="number" class="form-control" id="inputHoldingCost" value="1220">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputHoldingCost" value="1220">
                                 </div>
                                 <div class="form-group col-md-12">
                                     <label for="inputHoldingTime">Holding Time (Months)</label>
-                                    <input type="number" class="form-control" id="inputHoldingTime" value="10">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputHoldingTime" value="10">
                                 </div>
                             </div>
             
-                            <button type="button" id="calculateflip" class="btn btn-primary btn-block"
-                                    onclick="calculateMaxOffer(flipChart); updateAll(flipChart)">Calculate Results
-                            </button>
-            
+                            <button type="button" id="calculateflip" class="btn btn-primary btn-block">Calculate Results</button>
+                            <p class="alert alert-danger faf-error" id="faf-error" role="alert" hidden>Enter a number in each box marked in red. Use 0 if a cost does not apply.</p>
+
                         </form>
                     </div>
                     <div class="column">
@@ -141,9 +140,7 @@ class FixAndFlipCalculator
                             <canvas id="flipChart" style="display: block; width: 480px; height: 240px;"
                                     class="chartjs-render-monitor" width="480" height="240"></canvas>
                         </div>
-                        <div class="attribution">
-                            <small>Powered by <a href="https://www.htag.com.au/" target="_blank">HtAG Property Investment Platform</a></small>
-                        </div>
+                        ' . faf_calculator_credit_html() . '
                     </div>
                 </div>
             </div>
@@ -153,12 +150,13 @@ class FixAndFlipCalculator
     function register_scripts()
     {
         // Register Styles
-        wp_register_style('faf_calculator_style', FAF_CALCULATOR_PLUGIN_URL . 'assets/style.css');
-        wp_register_style('faf_calculator_bootstrap', FAF_CALCULATOR_PLUGIN_URL . 'libs/bootstrap.min.css');
+        wp_register_style('faf_calculator_style', FAF_CALCULATOR_PLUGIN_URL . 'assets/style.css', array(), FAF_CALCULATOR_VERSION);
+        wp_register_style('faf_calculator_bootstrap', FAF_CALCULATOR_PLUGIN_URL . 'libs/bootstrap.min.css', array(), '4.6.0');
 
-        // Register Scripts
-        wp_register_script('faf_calculator_script', FAF_CALCULATOR_PLUGIN_URL . 'assets/shortcode.js');
-        wp_enqueue_script('faf_chart_js', FAF_CALCULATOR_PLUGIN_URL . 'libs/Chart.js');
+        // Register Scripts. Registered only, so they load just on pages that show the calculator.
+        // In the footer, so the form exists when they run (block themes render content before the head).
+        wp_register_script('faf_chart_js', FAF_CALCULATOR_PLUGIN_URL . 'libs/Chart.js', array(), '3.4.1', true);
+        wp_register_script('faf_calculator_script', FAF_CALCULATOR_PLUGIN_URL . 'assets/calculator.js', array('faf_chart_js'), FAF_CALCULATOR_VERSION, true);
     }
 
 

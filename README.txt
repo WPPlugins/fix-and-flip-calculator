@@ -1,116 +1,123 @@
 === Real Estate Fix & Flip Calculator ===
-Contributors: @oxwalor
-Donate link: https://www.htag.com.au/account
-Tags: real estate calculator, property investment calculator, renovate and sell calculator
-Requires at least: 5.0.1
-Tested up to: 6.0.1
-Stable tag: 1.0.3
+Contributors: oxwalor
+Tags: fix and flip, house flipping, real estate calculator, renovation calculator, property investment
+Requires at least: 5.7
+Requires PHP: 7.3
+Tested up to: 7.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Impress your visitors with Renovate & Sell Calculator that estimates 'house flipping' costs and profit.
+A free fix and flip calculator for your site. Visitors see profit, maximum offer price and costs before buying a property to renovate and sell.
 
 == Description ==
 
-Free plugin that offers an on-page Fix & Flip Calculator via a shortcode or widget. Great value-add for Real Estate Agent websites that drives lead generation from real estate investors looking for renovate and sell properties.
+Add a fix and flip calculator to your website with one shortcode.
 
-FEATURE SUMMARY:
+Your visitors enter the purchase price, the renovation and selling costs, and what they expect to sell for. The calculator shows:
 
-- Add "Fix & Flip Calculator" instantly to any page or blog post via the [FaF_calculator] shortcode
-- Add "Fix & Flip Calculator" instantly to footer or sidebar via the provided widget
-- Fully responsive so works and looks  great on both PC and mobile
-- Animated Bar-chart costs to visualise the required investment
-- Intuitive and easy to use interface with calculations generated with a click of 1 button
-- Plugin assets only added to the page/post where it's deployed so as to not impact load time on other pages
-- Free now and forever - no hidden costs, no trials, no third party sign-ups, no limits on features
+* the estimated profit
+* the most they can offer and still make the profit they want
+* the total renovation and other expenses
+* a chart of where the money goes
 
- 
+It suits real estate agents, buyer's agents and property investment websites.
+
+= Features =
+
+* Add it to any page or post with the `[FaF_calculator]` shortcode
+* Add it to a sidebar or footer with the widget, if your theme has widgets
+* Works on phones and desktops
+* Reads amounts typed with commas, such as 575,000
+* Loads its files only on the pages that show it
+* Calculates in the visitor's browser, so nothing they type is sent anywhere
+* Free, with no account or sign-up
+* No credit link on your site unless you turn it on
+
+= More calculators =
+
+HtAG Analytics has more free calculators for Australian property:
+
+* [Renovate and sell calculator](https://www.htag.com.au/renovate-and-sell-calculator/), a more detailed version of this one
+* [Stamp duty calculator](https://www.htag.com.au/calculators/stamp-duty-calculator/)
+* [Borrowing power calculator](https://www.htag.com.au/calculators/borrowing-power-calculator/)
+* [Mortgage repayment calculator](https://www.htag.com.au/calculators/mortgage-repayment-calculator/)
 
 == Installation ==
 
-
-1. Install from WordPress
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Use [FaF_calculator] shortcode to add the calculator to a page or a post
-4. Use the FaF_calculator widget and drag it to relevant section of the website via the Appearance -> Widgets menu
-
- 
+1. In your WordPress dashboard, go to Plugins, add a new plugin and search for "Fix and Flip Calculator".
+2. Install and activate it.
+3. Add a Shortcode block to any page or post and type `[FaF_calculator]`.
+4. Or, if your theme has widgets, go to Appearance, then Widgets, and add "Fix and Flip Calculator".
 
 == Frequently Asked Questions ==
 
-= How do I add the calculator to a page or post?  =
+= How do I add the calculator to a page or post? =
 
-Use [FaF_calculator] shortcode to add the calculator to a page or a post
+Add a Shortcode block and type `[FaF_calculator]`. The shortcode works once on each page.
 
-= Ho do I add the calculator to a sidebar / footer? =
+= How do I add it to a sidebar or footer? =
 
-Use the Fix and Flip Calculator widget and drag it to relevant section of the website via the Appearance -> Widgets menu. See screenshot section for details.
+If your theme has widgets, go to Appearance, then Widgets, and add "Fix and Flip Calculator". Block themes have no Widgets screen, so use the shortcode with those.
 
-= Will the plugin slow down my site? =
+= How is the profit worked out? =
 
-No, the plugin loads its' resources in an an optimal way that does not impact page load times.
+It is the after repair value (what you expect to sell for), less the purchase price, purchase closing costs, repairs, holding costs, agent commission and sale closing costs.
 
-= What is Fixing & Flipping?
+= What is the maximum offer price? =
 
-Fixing and flipping is when an investor purchases a house or an apartment, remodels the property to add value and then sells it for profit.
+The most you could pay for the property and still make your desired profit.
 
+= Can I show a "Powered by HtAG" link? =
+
+Yes. It is off unless you tick the box under Settings, then General.
+
+= Will it slow down my site? =
+
+Its files load only on the pages that show the calculator.
+
+= What is fixing and flipping? =
+
+Buying a property, renovating it to add value, and selling it for a profit.
 
 == Screenshots ==
 
-1. Screenshot 1 - Calculator widget
-2. Screenshot 2 - Adding calculator to a page via a shortcode
-3. Screenshot 3 - Calculator on a live page
-4. Screenshot 4 - Adding calculator to a side bar via a widget
-5. Screenshot 5 - Calculator widget on a live page
-6. Screenshot 6 - Responsive view
-
-
-== Demo ==
-
-
-For a preview of how plugin works on a live website see this <a href="https://www.htag.com.au/renovate-and-sell-calculator/" title="HtAG Analytics">Real Estate Calculator</a> web page. 
-
-Also check out our other calculators:
-
-<a href="https://www.htag.com.au/stamp-duty-calculator/" title="Stamp Duty">Stamp Duty Calculator</a>
-<a href="https://www.htag.com.au/borrowing-power-calculator/" title="Borrowing Power">Borrowing Power Calculator</a>
-<a href="https://www.htag.com.au/loan-comparison-calculator/" title="Loan Comparison">Loan Comparison Calculator</a>
-
+1. The calculator on a page, with results
+2. On a phone: your figures and the results
+3. Adding the calculator to a page with the shortcode
+4. Adding it to a footer or sidebar with the widget
+5. The widget in a site's footer
+6. The optional "Powered by HtAG" link, off unless you tick it
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.1.0 =
 
-* Initial Release
+* Fixed: the calculator did not work on block themes.
+* Fixed: the widget showed HTML code on the page.
+* Fixed: the widget's example figures showed a large loss. It now uses the same figures as the shortcode.
+* Fixed: amounts typed with commas gave wrong results. Empty or unreadable boxes now show a message.
+* Fixed: the chart library loaded on every page. It now loads only where the calculator appears.
+* Changed: the "Powered by HtAG" link is now off by default. You can turn it on under Settings > General.
 
-= 1.0.1 =
+= 1.0.3 =
 
-* Addressed WordPress team review comments
+* Updated CSS to be compatible with a typical WordPress website
 
 = 1.0.2 =
 
 * Updated Chart.js and Bootstrap libraries
 
-= 1.0.3 =
+= 1.0.1 =
 
-* Updated CSS to be compatible with a typical wordpress website
+* Addressed WordPress team review comments
 
- 
+= 1.0.0 =
+
+* Initial release
+
 == Upgrade Notice ==
 
-= 1.0.0 =
+= 1.1.0 =
 
-* Initial Release
-
-
-= 1.0.1 =
-
-* Addressed WordPress team review comments
-
-= 1.0.2 =
-
-* Updated Chart.js and Bootstrap libraries
-
-= 1.0.3 =
-
-* Updated CSS to be compatible with a typical wordpress website
+Fixes the calculator on block themes, the sidebar widget, and wrong results from amounts typed with commas. The "Powered by HtAG" link is now off by default.

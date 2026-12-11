@@ -10,17 +10,16 @@ class FAFCalculator extends WP_Widget
 
     public function widget($args, $instance)
     {
-        $title = apply_filters('widget_title', $instance['title']);
+        $title = apply_filters('widget_title', isset($instance['title']) ? $instance['title'] : '');
 
-        // before and after widget arguments are defined by themes
-        echo esc_html($args['before_widget']);
+        // before and after widget arguments are HTML defined by themes
+        echo wp_kses_post($args['before_widget']);
         if (!empty($title))
-            echo esc_html($args['before_title'] . $title . $args['after_title']);
+            echo wp_kses_post($args['before_title']) . esc_html($title) . wp_kses_post($args['after_title']);
         $calc = new FixAndFlipCalculator();
         $calc->enqueue_scripts();
-        wp_enqueue_script('faf_calculator_widget', FAF_CALCULATOR_PLUGIN_URL . 'assets/widget.js');
         echo $this->render_calculator();
-        echo esc_html($args['after_widget']);
+        echo wp_kses_post($args['after_widget']);
     }
 
     // Widget Backend
@@ -61,33 +60,33 @@ class FAFCalculator extends WP_Widget
 						  <div class="form-row">
 							<div class="form-group col-md-12">
 							  <label for="inputPurchasePrice">Purchase Price (Incl. Taxes)</label>
-							  <input type="text" class="form-control" id="widget_inputPurchasePrice" value="500000">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputPurchasePrice" value="575000">
 							</div>
 							<div class="form-group col-md-12">
 							  <label for="inputPurchaseClosingCosts">Closing Costs</label>
-							  <input type="number" class="form-control" id="widget_inputPurchaseClosingCosts" value="22500">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputPurchaseClosingCosts" value="25000">
 							</div>
 						  </div>
 						  <h2>Disposal Costs</h2>
 						  <div class="form-row">
 							<div class="form-group col-md-12">
 							  <label for="inputSaleClosingCosts">Sale Closing Costs (Incl. Taxes)</label>
-							  <input type="number" class="form-control" id="widget_inputSaleClosingCosts" value="23500">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputSaleClosingCosts" value="35000">
 							</div>
 						  <div class="form-group col-md-12">
 							  <label for="inputCommission">Agent Commissions (%)</label>
-							  <input type="text" class="form-control" id="widget_inputCommission" value="7">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputCommission" value="7">
 							</div>
 						  </div>
 						  <h2>Estimates</h2>
 						  <div class="form-row">
 							<div class="form-group col-md-12">
 							  <label for="inputARV">After Repair Value (ARV)</label>
-							  <input type="number" class="form-control" id="widget_inputARV" value="185000">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputARV" value="785000">
 							</div>
 							<div class="form-group col-md-12">
 							  <label for="inputDesiredProfit">Desired Profit</label>
-							  <input type="number" class="form-control" id="widget_inputDesiredProfit" value="25000">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputDesiredProfit" value="25000">
 							</div>
 						  </div>
 						  <h2>Rehab Estimates</h2>
@@ -95,22 +94,23 @@ class FAFCalculator extends WP_Widget
 						   <div class="form-group">
 							<div class="form-group">
 							  <label for="inputRepair">Repair Costs</label>
-							  <input type="number" class="form-control" id="widget_inputRepair" value="17500">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputRepair" value="27500">
 							</div>
 
 						   </div>
 						   <div class="form-row">
 							<div class="form-group col-md-12">
 							  <label for="inputHoldingCost">Monthly Holding Cost</label>
-							  <input type="number" class="form-control" id="widget_inputHoldingCost" value="220">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputHoldingCost" value="1220">
 							</div>
 							<div class="form-group col-md-12">
 							  <label for="inputHoldingTime">Holding Time (Months)</label>
-							  <input type="number" class="form-control" id="widget_inputHoldingTime" value="10">
+							  <input type="text" inputmode="decimal" class="form-control" id="widget_inputHoldingTime" value="10">
 							</div>
 						  </div>
 
-						  <button type="button" id="widget_calculateflip" class="btn btn-primary btn-block" onclick="widgetCalculateMaxOffer(widgetFlipChart); widgetUpdateAll(widgetFlipChart)">Calculate Results</button> 
+						  <button type="button" id="widget_calculateflip" class="btn btn-primary btn-block">Calculate Results</button>
+						  <p class="alert alert-danger faf-error" id="widget_faf-error" role="alert" hidden>Enter a number in each box marked in red. Use 0 if a cost does not apply.</p>
 
 						</form>
 					</div>
@@ -128,9 +128,7 @@ class FAFCalculator extends WP_Widget
 						<div class="chartContainer"><div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
 							<canvas id="widget_flipChart" style="display: block; width: 480px; height: 240px;" class="chartjs-render-monitor" width="480" height="240"></canvas>
 						</div>
-						<div class="attribution">
-                            <small>Powered by <a href="https://www.htag.com.au/" target="_blank">HtAG Property Investment Platform</a></small>
-                        </div>
+						' . faf_calculator_credit_html() . '
 					</div>
 				</div>
             </div>        

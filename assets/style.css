@@ -67,6 +67,11 @@
     width: 100%;
 }
 
+#widget_faf-calculator-wrapper .faf-error, #faf-calculator-wrapper .faf-error {
+    margin-top: 12px;
+    line-height: 1.4;
+}
+
 #widget_faf-calculator-wrapper .attribution, #faf-calculator-wrapper .attribution {
     text-align: center;
     color: #e0e0e0;
